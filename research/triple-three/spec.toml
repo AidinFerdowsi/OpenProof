@@ -1,0 +1,4 @@
+kind = "lean"
+module = "TripleThree"
+theorem = "OpenProof.threeDividesTriple"
+requires = []

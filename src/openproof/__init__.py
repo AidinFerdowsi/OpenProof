@@ -1,0 +1,1 @@
+"""GitHub coordination for OpenProof."""

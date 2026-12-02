@@ -1,0 +1,38 @@
+name: Contributor workflow
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  software-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the locked MCP package
+        run: |
+          python3 -m venv "$RUNNER_TEMP/bootstrap"
+          "$RUNNER_TEMP/bootstrap/bin/pip" install uv==0.8.22
+          "$RUNNER_TEMP/bootstrap/bin/uv" sync --frozen --python 3.12
+      - name: Test coordination, protocol and staging
+        run: .venv/bin/python -m unittest discover -s tests -v
+      - name: Install pinned Lean and isolate proof compilation
+        run: |
+          bash scripts/install-lean.sh
+          sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Verify demonstration results and reject invalid proofs
+        run: |
+          python3 scripts/verify.py --results tests/fixtures/results triple-even triple-three triple-reduction triple-six pendulum
+          python3 tests/negative_proofs.py
+      - name: Recheck accepted results after integration
+        if: github.event_name == 'push'
+        run: |
+          if [ -d results ]; then
+            for target in results/*/; do python3 scripts/verify.py "$(basename "$target")"; done
+          fi

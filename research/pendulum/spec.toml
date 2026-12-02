@@ -1,0 +1,6 @@
+kind = "reproduction"
+absolute_tolerance = 0.000000001
+[data]
+"len1_cond1_1.csv" = "febcfc04fc04da952f2ee7a1c6575590c5f1523835f0b089b8c8ad305706fa78"
+"len1_cond1_2.csv" = "031ddeb5e802c476635d6545d0fb403b57c8f5225e61924a4c970150218782de"
+"len1_cond1_3.csv" = "58c76d3942e3d9b1bb02f81881536eaf51213e1552d514a32d6b57c4bad08d8e"

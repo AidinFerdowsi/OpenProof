@@ -1,0 +1,4 @@
+kind = "lean"
+module = "TripleReduction"
+theorem = "OpenProof.combineTriple"
+requires = []

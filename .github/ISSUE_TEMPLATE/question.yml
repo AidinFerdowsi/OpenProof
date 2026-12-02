@@ -1,0 +1,27 @@
+name: Research question or task
+description: Propose a question, an investigation, or a piece of an existing problem.
+title: "[Research] "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What would you like to learn?
+    validations:
+      required: true
+  - type: textarea
+    id: progress
+    attributes:
+      label: Useful progress
+      description: What would count as an answer, useful evidence, or a meaningful first step?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources and prior work
+  - type: input
+    id: relationships
+    attributes:
+      label: Parent question and proposed prerequisites
+      placeholder: "Part of #12, needs #14"

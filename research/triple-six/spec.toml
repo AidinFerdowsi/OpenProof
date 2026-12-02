@@ -1,0 +1,4 @@
+kind = "lean"
+module = "TripleSix"
+theorem = "OpenProof.sixDividesTriple"
+requires = ["triple-even", "triple-three", "triple-reduction"]
