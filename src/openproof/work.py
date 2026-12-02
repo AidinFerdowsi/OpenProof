@@ -174,15 +174,19 @@ class Hub:
             self._ensure_label(label, "365B73")
             labels.append(label)
         self._ensure_label("ready", "13795B")
-        if parent is not None:
-            children = self._links(parent, "sub_issues")
-            if not any(c["number"] == number for c in children):
-                self.gh.api(f"/issues/{parent}/sub_issues", method="POST", data={"sub_issue_id": issue["id"]})
+        add_parent = parent is not None and not any(
+            c["number"] == number for c in self._links(parent, "sub_issues"))
         current = {b["number"] for b in self._links(number, "dependencies/blocked_by")}
-        for blocker in dict.fromkeys(blockers):
-            if blocker not in current:
-                other = self._issue(blocker)
-                self.gh.api(f"/issues/{number}/dependencies/blocked_by", method="POST", data={"issue_id": other["id"]})
+        additions = [b for b in dict.fromkeys(blockers) if b not in current]
+        if "ready" in tags(issue):
+            if not add_parent and not additions and set(labels) <= tags(issue):
+                return brief(issue)
+            self.gh.api(f"/issues/{number}/labels/ready", method="DELETE")
+        if add_parent:
+            self.gh.api(f"/issues/{parent}/sub_issues", method="POST", data={"sub_issue_id": issue["id"]})
+        for blocker in additions:
+            other = self._issue(blocker)
+            self.gh.api(f"/issues/{number}/dependencies/blocked_by", method="POST", data={"issue_id": other["id"]})
         self.gh.api(f"/issues/{number}/labels", method="POST", data={"labels": labels})
         return brief(issue)
 
@@ -234,6 +238,11 @@ class Hub:
                 if pr["state"] == "open" or pr.get("merged_at"):
                     if str(number) not in LINK.findall(pr["body"] or ""):
                         raise ValueError("This branch already has a PR for another task.")
+                    if (complete and pr["state"] == "open"
+                            and not re.search(rf"(?im)^Closes #{number}\s*$", pr["body"] or "")):
+                        self._ready(number)
+                        body = re.sub(rf"(?im)^Refs #{number}[ \t]*$", f"Closes #{number}", pr["body"])
+                        self.gh.api(f"/pulls/{pr['number']}", method="PATCH", data={"body": body})
                     return brief(pr)
             return None
         found = existing()

@@ -88,6 +88,12 @@ class CoordinationTests(unittest.TestCase):
         self.hub.submit_result(1, "alice:route", "Partial route", "Conditional proof")
         self.assertTrue(self.gh.api.call_args.kwargs["data"]["body"].startswith("Refs #1"))
 
+    def test_partial_pr_can_be_completed_after_prerequisites_land(self):
+        partial = dict(issue(8), body="Refs #1\n\nDetailed findings")
+        self.gh.api.side_effect = [issue(), {"default_branch":"main"}, [partial], issue(), [], partial]
+        self.hub.submit_result(1, "alice:route", "Complete", "Evidence", True)
+        self.assertEqual(self.gh.api.call_args.kwargs["data"]["body"], "Closes #1\n\nDetailed findings")
+
     def test_stale_and_self_review_rejected(self):
         pr = {"state":"open", "head":{"sha":"abc"}, "user":{"login":"volunteer"}}
         self.gh.api.return_value = pr

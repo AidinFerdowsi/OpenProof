@@ -78,7 +78,7 @@ class StagingTests(unittest.TestCase):
         self.assertEqual(stage(self.base, head, self.out, []), ["triple-even"])
 
     def test_rechecks_importers(self):
-        shutil.copytree(FIXTURES, "results")
+        shutil.copytree(FIXTURES, "results", ignore=shutil.ignore_patterns("__pycache__"))
         previous = self.commit()
         with Path("results/triple-even/Solution.lean").open("a") as f:
             f.write("\n")
