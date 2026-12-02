@@ -1,0 +1,43 @@
+{
+  "prediction_s": 0.9750906476123976,
+  "resolution_s": 0.01,
+  "median_range_s": [
+    1.0199999999999978,
+    1.0300000000000011
+  ],
+  "runs": [
+    {
+      "file": "len1_cond1_1.csv",
+      "periods": 56,
+      "amplitude_rad": [
+        0.449,
+        0.751
+      ],
+      "median_s": 1.0199999999999978,
+      "discrepancy_pct": 4.605659227433368,
+      "outcome": "outside"
+    },
+    {
+      "file": "len1_cond1_2.csv",
+      "periods": 56,
+      "amplitude_rad": [
+        0.565,
+        0.955
+      ],
+      "median_s": 1.0299999999999994,
+      "discrepancy_pct": 5.631204906133858,
+      "outcome": "outside"
+    },
+    {
+      "file": "len1_cond1_3.csv",
+      "periods": 56,
+      "amplitude_rad": [
+        0.578,
+        0.974
+      ],
+      "median_s": 1.0300000000000011,
+      "discrepancy_pct": 5.63120490613404,
+      "outcome": "outside"
+    }
+  ]
+}
