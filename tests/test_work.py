@@ -50,10 +50,8 @@ class CoordinationTests(unittest.TestCase):
 
     def test_queue_skips_blocked_claimed_and_pr_work(self):
         self.gh.api.return_value = [issue(n) for n in range(1, 5)]
-        free = {"blockers": [], "claim": None, "pull_requests": []}
-        self.hub.get_context = Mock(side_effect=[dict(free, blockers=[issue(9)]),
-            dict(free, claim={"login":"alice"}), dict(free, pull_requests=[dict(issue(8), completes=True)]),
-            dict(free, number=4, pull_requests=[dict(issue(7), completes=False)])])
+        self.hub.get_context = Mock(side_effect=[{"status": "blocked"}, {"status": "in-progress"},
+                                                 {"status": "under-review"}, {"status": "available", "number": 4}])
         self.assertEqual(self.hub.next_work()["number"], 4)
 
     def test_handoff_is_visible_in_recovered_context(self):
