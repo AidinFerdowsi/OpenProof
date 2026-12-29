@@ -16,5 +16,5 @@ class StdioTests(unittest.TestCase):
                 async with ClientSession(reader, writer) as client:
                     await client.initialize()
                     return {tool.name for tool in (await client.list_tools()).tools}
-        self.assertEqual(asyncio.run(discover()), {"next_work", "get_context", "propose", "triage",
+        self.assertEqual(asyncio.run(discover()), {"list_questions", "next_work", "get_context", "propose", "triage",
                                                    "claim", "handoff", "submit_result", "review_pr"})

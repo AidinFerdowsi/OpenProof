@@ -9,7 +9,7 @@ from .work import Hub
 def make_server(repo: str) -> MCPServer:
     hub = Hub(GitHub(repo))
     server = MCPServer("OpenProof", instructions="Read the task context. Work within the operator's session budget and submit a result or leave a handoff.")
-    for tool in (hub.next_work, hub.get_context, hub.propose, hub.triage, hub.claim,
+    for tool in (hub.list_questions, hub.next_work, hub.get_context, hub.propose, hub.triage, hub.claim,
                  hub.handoff, hub.submit_result, hub.review_pr):
         server.tool()(tool)
     return server

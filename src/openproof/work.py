@@ -6,21 +6,16 @@ from typing import Literal
 from urllib.parse import quote
 
 from .github import GitHubError
+from .research import LINK, TARGET, closes, research_info, tags, work_status
 
 CLAIM = "<!-- openproof:claim -->"
 HANDOFF = "<!-- openproof:handoff -->"
 PROPOSAL = re.compile(r"<!-- openproof:proposal (\{[^\n]*\}) -->")
-LINK = re.compile(r"^(?:Refs|Closes) #(\d+)\s*$", re.MULTILINE | re.IGNORECASE)
-TARGET = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TTL = timedelta(hours=1)
 
 
 def brief(item):
     return {k: item[k] for k in ("number", "title", "html_url", "state") if k in item}
-
-
-def tags(issue):
-    return {label["name"] for label in issue["labels"]}
 
 
 def active_claim(comments, now):
@@ -61,7 +56,7 @@ class Hub:
         for event in timeline:
             issue = event.get("source", {}).get("issue", {})
             if "pull_request" in issue and issue.get("repository_url", "").lower().endswith("/" + self.gh.repo.lower()):
-                completes = re.search(rf"(?im)^Closes #{number}\s*$", issue.get("body") or "") is not None
+                completes = closes(issue.get("body"), number)
                 prs[issue["number"]] = {**brief(issue), "completes": completes}
         return list(prs.values())
 
@@ -96,22 +91,63 @@ class Hub:
             parent = None
         comments = self._comments(number)
         targets = sorted(tag[7:] for tag in tags(issue) if tag.startswith("target:"))
+        blockers = [brief(x) for x in self._links(number, "dependencies/blocked_by")]
+        prs = self._prs(number)
+        claim = active_claim(comments, datetime.now(timezone.utc))
         return {**brief(issue), "body": issue["body"], "parent": parent, "targets": targets,
+                "status": work_status(issue, blockers, claim, prs),
                 "checks": [f"python3 scripts/verify.py {slug}" for slug in targets],
                 "specifications": [f"research/{slug}/README.md" for slug in targets],
                 "children": [brief(x) for x in self._links(number, "sub_issues")],
-                "blockers": [brief(x) for x in self._links(number, "dependencies/blocked_by")],
-                "pull_requests": self._prs(number),
-                "claim": active_claim(comments, datetime.now(timezone.utc)),
+                "blockers": blockers, "pull_requests": prs, "claim": claim,
                 "notes": [{"who": c["user"]["login"], "body": c["body"], "url": c["html_url"]}
                           for c in comments if not c["body"].startswith(CLAIM)]}
 
-    def next_work(self, role: Literal["contribute", "review", "triage"] = "contribute") -> dict:
-        """Find the oldest eligible item for this role without claiming or changing it."""
+    def _issues(self):
+        items = self.gh.api("/issues?state=all&sort=created&direction=asc&per_page=100", pages=True)
+        return {item["number"]: item for item in items if "pull_request" not in item}
+
+    def list_questions(self, domain: str | None = None, difficulty: str | None = None,
+                       status: Literal["open", "closed", "all"] = "open") -> dict:
+        """Browse root questions. Difficulty also matches a starter task. Use next_work to check availability."""
+        issues = self._issues()
+        roots = {}
+        for item in issues.values():
+            info = research_info(item, issues)
+            number = info["question"]
+            root = issues[number]
+            if status != "all" and root["state"] != status:
+                continue
+            if domain and info["domain"] != domain:
+                continue
+            if difficulty and (info["difficulty"] != difficulty or (status == "open" and item["state"] != "open")):
+                continue
+            if number not in roots:
+                roots[number] = {**brief(root), **research_info(root, issues), "tasks": []}
+            if item["number"] != number:
+                roots[number]["tasks"].append({**brief(item), "difficulty": info["difficulty"]})
+        return {"questions": list(roots.values())}
+
+    def next_work(self, role: Literal["contribute", "review", "triage"] = "contribute",
+                  domain: str | None = None, difficulty: str | None = None,
+                  question: int | None = None) -> dict:
+        """Find eligible work by root issue, field or level. Domains include mathematics, physics, astronomy and computer-science."""
+        filters = {k: v for k, v in {"domain": domain, "difficulty": difficulty, "question": question}.items()
+                   if v is not None}
+        issues = self._issues() if filters else {}
+
+        def matches(number):
+            if number not in issues:
+                return False
+            info = research_info(issues[number], issues)
+            return all(info[key] == value for key, value in filters.items())
+
         order = "state=open&sort=created&direction=asc&per_page=100"
         if role == "review":
             for pr in self.gh.api(f"/pulls?{order}", pages=True):
                 if pr["draft"] or pr["user"]["login"] == self.gh.login:
+                    continue
+                if filters and not any(matches(int(n)) for n in LINK.findall(pr["body"] or "")):
                     continue
                 if self.gh.review_decision(pr["number"]) == "APPROVED":
                     continue
@@ -121,17 +157,18 @@ class Hub:
                     continue
                 return context
         else:
-            filters = "&labels=ready" if role == "contribute" else ""
-            for item in self.gh.api(f"/issues?{order}{filters}", pages=True):
-                if "pull_request" in item:
+            items = issues.values() if filters else self.gh.api(f"/issues?{order}", pages=True)
+            for item in items:
+                if "pull_request" in item or item["state"] != "open" or (filters and not matches(item["number"])):
                     continue
                 if role == "triage":
                     if "ready" not in tags(item):
                         return self.get_context(item["number"])
                     continue
+                if "ready" not in tags(item):
+                    continue
                 context = self.get_context(item["number"])
-                if (not context["claim"] and not any(b["state"] == "open" for b in context["blockers"])
-                        and not any(pr["state"] == "open" and pr["completes"] for pr in context["pull_requests"])):
+                if context["status"] == "available":
                     return context
         return {"available": False, "role": role}
 
@@ -211,6 +248,8 @@ class Hub:
             return active_claim(self._comments(number), datetime.now(timezone.utc))
         holder = current()
         if not holder:
+            if any(pr["state"] == "open" and pr["completes"] for pr in self._prs(number)):
+                raise ValueError("A pull request is already completing this task.")
             self.gh.api(f"/issues/{number}/comments", method="POST",
                         data={"body": CLAIM + "\nI am working on this task for the next hour."})
             holder = current()
@@ -239,7 +278,7 @@ class Hub:
                     if str(number) not in LINK.findall(pr["body"] or ""):
                         raise ValueError("This branch already has a PR for another task.")
                     if (complete and pr["state"] == "open"
-                            and not re.search(rf"(?im)^Closes #{number}\s*$", pr["body"] or "")):
+                            and not closes(pr["body"], number)):
                         self._ready(number)
                         body = re.sub(rf"(?im)^Refs #{number}[ \t]*$", f"Closes #{number}", pr["body"])
                         self.gh.api(f"/pulls/{pr['number']}", method="PATCH", data={"body": body})
