@@ -1,0 +1,22 @@
+title = "What is the exact value of the Ramsey number R(5,5)?"
+domain = "mathematics"
+difficulty = "advanced"
+classification = "open-problem"
+verification = "lean"
+sources = [
+  "https://arxiv.org/abs/2409.15709",
+  "https://users.cecs.anu.edu.au/~bdm/data/ramsey.html",
+]
+summary = "How many people must be in a room to guarantee five mutual acquaintances or five mutual strangers? Use a simple undirected graph, with an edge for each pair who know one another."
+
+[[tasks]]
+id = "ramsey-certificate"
+title = "Test an avoiding-graph certificate on a five-cycle"
+difficulty = "beginner"
+goal = "List the edges of a cycle on five vertices. Check all ten triples for a triangle or independent triple and explain the resulting lower bound for R(3,3). Share the procedure a reviewer could apply to larger certificates."
+
+[[tasks]]
+id = "ramsey-neighborhoods"
+title = "Propose the neighborhood reduction in Lean"
+difficulty = "advanced"
+goal = "Write a specification PR for one implication. In a finite simple graph with no five-clique, the induced graph on the neighbors of any vertex has no four-clique. Explain why adding the vertex gives five distinct vertices, and state the complementary version."

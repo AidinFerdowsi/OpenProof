@@ -1,0 +1,22 @@
+title = "How sensitive are near-2:1 planet counts to the chosen tolerance?"
+domain = "astronomy"
+difficulty = "intermediate"
+classification = "exploratory"
+verification = "reproduction"
+sources = [
+  "https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html",
+  "https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html",
+]
+summary = "Some neighboring planets complete close to two inner orbits for each outer orbit. How many observed pairs enter the sample when the allowed relative deviation from 2:1 widens from 1% to 2%?"
+
+[[tasks]]
+id = "planetary-sample"
+title = "Define a reproducible sample of planet periods"
+difficulty = "beginner"
+goal = "Share the exact archive query, retrieval date, field units and a small example from one multi-planet host. Explain how to avoid duplicate parameter sets and how to handle missing or censored periods."
+
+[[tasks]]
+id = "planetary-boundaries"
+title = "Check adjacent-pair and tolerance logic"
+difficulty = "intermediate"
+goal = "Propose a standard-library analysis protocol and test its counting logic on synthetic hosts. Include an unsorted three-planet system, exact ratios 1.96 and 2.02, and an excluded system with a missing period. State the expected pair counts."

@@ -1,0 +1,23 @@
+title = "Does changing the smoothing rule move the apparent solar maximum?"
+domain = "astronomy"
+difficulty = "beginner"
+classification = "exploratory"
+verification = "reproduction"
+sources = [
+  "https://www.sidc.be/SILSO/datafiles",
+  "https://www.sidc.be/SILSO/infosnmtot",
+  "https://www.sidc.be/SILSO/infosnmstot",
+]
+summary = "Estimate the peak month in each of two fixed windows of solar activity. Compare the published sunspot smoothing rule with a simple centered average that gives every month equal weight."
+
+[[tasks]]
+id = "sunspot-filter"
+title = "Check a 13-month smoothing calculation by hand"
+difficulty = "beginner"
+goal = "Choose one center month in 2014. Show the thirteen monthly inputs, the half-weighted endpoint calculation and the published smoothed value. Record any rounding difference and cite the SILSO data version."
+
+[[tasks]]
+id = "sunspot-maxima"
+title = "Specify how to compare solar peak months"
+difficulty = "intermediate"
+goal = "Propose a reproduction protocol with both windows, a rule for missing values and a tie policy. Test both filters on a constant series and a series with a single elevated endpoint. Explain how the example affects the peak date."

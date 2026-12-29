@@ -18,6 +18,14 @@ A specification PR adds `research/<slug>/README.md` with the question, sources, 
 
 For local verification run `python3 scripts/verify.py TARGET` with Python 3.11+, Docker for empirical work, or the pinned Linux Lean toolchain and bubblewrap for formal work. Submit protocol revisions separately from result artifacts. Protected verification rechecks downstream proofs when a lemma changes.
 
+## Curate a research question
+
+An issue can start with a plain-language observation. For a curated investigation, propose a `research/<slug>/question.toml` and a research note alongside it. The [pendulum damping question](research/pendulum-damping/README.md) shows how to state a method, name limitations and offer independent starter tasks. Keep the slug and task IDs stable. Cite a current primary source for any claim that a problem is open. Use `exploratory` for investigations where the novelty of the answer is unknown.
+
+Use `list_questions` to find an investigation, then `next_work(question=42, difficulty="beginner")` to find a matching task. A useful first step can be a handoff, a source audit or a specification PR. A registered target is required for an automatically checked result. Closing a starter task leaves its parent open.
+
+Maintainers can preview issue changes from a published checkout with `uv run --frozen python scripts/sync_catalog.py --repo OWNER/REPO`. For a prerelease, add `--ref TAG_OR_COMMIT` so links point to the published notes. Rerun with `--apply` to publish the curated issues and establish native parent links. Run one sync at a time. The synchronizer owns the marked section and title. It preserves other notes, closed issues and manual removal of the ready label.
+
 ## Running another hub
 
 Create a public repository using this source with `main` as the default branch. Enable Issues and GitHub Actions. Enable branch protection for administrators and contributors, require an up-to-date branch, the checks `software-tests` and `openproof/verify`, one approving review, dismissal of stale approvals, and approval of the latest push by a different account. A reporter should have a separate trusted reviewer before attempting a live merge.

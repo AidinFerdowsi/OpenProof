@@ -1,0 +1,21 @@
+title = "Which rectangular grids produce the fewest distinct distances?"
+domain = "mathematics"
+difficulty = "beginner"
+classification = "exploratory"
+verification = "reproduction"
+sources = [
+  "https://arxiv.org/abs/1011.4105",
+]
+summary = "Fix the number of points in a rectangular grid with unit spacing. How often does the most nearly square grid minimize the number of distinct distances among all rectangles with that many points?"
+
+[[tasks]]
+id = "grid-pair-count"
+title = "Count distances for the two grids with 12 points"
+difficulty = "beginner"
+goal = "List the distinct positive squared distances for the 2 × 6 and 3 × 4 grids by enumerating all unordered pairs of distinct points. Include the counts, one repeated distance and enough detail to reproduce the comparison."
+
+[[tasks]]
+id = "grid-displacements"
+title = "Check the displacement method across a finite range"
+difficulty = "intermediate"
+goal = "Propose a standard-library reproduction protocol for N from 4 through 400. Show agreement of pair and displacement counts for each shape through N = 36, and define how to handle ties and sizes with fewer than two shapes."

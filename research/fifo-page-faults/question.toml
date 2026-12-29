@@ -1,0 +1,21 @@
+title = "How short can a FIFO page trace be before extra memory hurts?"
+domain = "computer-science"
+difficulty = "intermediate"
+classification = "exploratory"
+verification = "reproduction"
+sources = [
+  "https://research.ibm.com/publications/an-anomaly-in-space-time-characteristics-of-certain-programs-running-in-a-paging-machine",
+]
+summary = "With a first-in, first-out page replacement policy, increasing capacity can increase the number of misses. Find the shortest examples among traces of up to 12 requests using at most five different pages."
+
+[[tasks]]
+id = "fifo-simulation"
+title = "Trace two FIFO queues side by side"
+difficulty = "beginner"
+goal = "Hand-simulate the requests 1 2 3 4 1 2 5 1 2 3 4 5 with capacities three and four. Show the ordered contents and cumulative faults after every request. Identify a hit that preserves queue order."
+
+[[tasks]]
+id = "fifo-canonical"
+title = "Validate enumeration up to page renaming"
+difficulty = "intermediate"
+goal = "Propose an enumeration protocol in which each new page gets the next unused integer. Compare its canonical traces with direct enumeration and relabeling for lengths one through six over five page names. State the resulting counts and coverage argument."
