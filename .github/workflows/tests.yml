@@ -20,6 +20,8 @@ jobs:
           "$RUNNER_TEMP/bootstrap/bin/uv" sync --frozen --python 3.12
       - name: Test coordination, protocol and staging
         run: .venv/bin/python -m unittest discover -s tests -v
+      - name: Check dashboard JavaScript
+        run: node --check site/assets/site.js
       - name: Install pinned Lean and isolate proof compilation
         run: |
           bash scripts/install-lean.sh

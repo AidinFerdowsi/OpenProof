@@ -32,11 +32,25 @@ Create a public repository using this source with `main` as the default branch. 
 
 Run `uv run --frozen python scripts/seed_pilots.py --repo OWNER/REPO` after the specifications land. The script can be retried. It registers the two demonstration questions, their prerequisite issues and target labels. Configure each MCP client to use your repository. The `tests/fixtures/results` directory holds worked examples for regression tests. Accepted research appears in `results/` when a verified contribution merges.
 
+## Publish or preview the dashboard
+
+For a public hub, select GitHub Actions under Settings → Pages. The [Pages workflow](.github/workflows/pages.yml) builds the static site from trusted code on main. Issue and comment changes, completed research checks and pushes refresh the snapshot. A half-hour schedule catches expired claims and changes to native relationships. The v0.2.0 tag can publish the initial preview. Recurring refreshes require the workflow on the default branch.
+
+The build reads GitHub with a read-only job token. It uses a separate deployment job with Pages permissions. The browser reads `data/catalog.json` from the site and needs no account. Public issues, notes, handoffs, submissions and reviews supply the history. Use an explicit `Refs #N` or `Closes #N` on its own line in each submission. Opening or closing an issue alone cannot grant a verified result.
+
+Run a local preview from the repository root. Omit `--offline` and provide `--repo OWNER/REPO` to include live GitHub activity with the current `gh` account. Use an empty output directory when changing hubs.
+
+```sh
+PYTHONPATH=src python3 site/build.py --offline
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
 ## Development checks
 
 ```sh
 uv sync --frozen --python 3.12
 uv run --frozen python -m unittest discover -s tests -v
+node --check site/assets/site.js
 python3 scripts/verify.py --results tests/fixtures/results pendulum
 python3 scripts/verify.py --results tests/fixtures/results triple-even triple-three triple-reduction triple-six
 python3 tests/negative_proofs.py
