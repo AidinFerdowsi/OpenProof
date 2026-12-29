@@ -1,0 +1,22 @@
+title = "Can normalized prime gaps approach every nonnegative real number?"
+domain = "mathematics"
+difficulty = "advanced"
+classification = "open-problem"
+verification = "lean"
+sources = [
+  "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/5.lean",
+  "https://arxiv.org/abs/1404.5094",
+]
+summary = "For the nth prime pₙ, divide the gap to the very next prime by log n. Erdős asked whether each finite value C ≥ 0 arises as a limit along some strictly increasing sequence of indices."
+
+[[tasks]]
+id = "compare-definitions"
+title = "Compare the two definitions of a normalized gap"
+difficulty = "beginner"
+goal = "Leave a handoff matching the two source definitions. Work through indices 2 and 4, name the two primes for each gap and derive the factor converting one normalization to the other."
+
+[[tasks]]
+id = "subsequence-product"
+title = "Formalize the normalization bridge in Lean"
+difficulty = "advanced"
+goal = "Propose a Lean target for real sequences x and r and strictly increasing natural indices k. Assuming x(k(i)) tends to C and r(n) tends to 1, show x(k(i)) r(k(i)) tends to C. Attach a Lean-checked derivation or identify the missing lemma."

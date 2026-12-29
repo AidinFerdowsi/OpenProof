@@ -1,0 +1,22 @@
+title = "How much can a tie change greedy graph coloring?"
+domain = "computer-science"
+difficulty = "beginner"
+classification = "exploratory"
+verification = "reproduction"
+sources = [
+  "https://academic.oup.com/comjnl/article-abstract/10/1/85/376064",
+  "https://networkx.org/documentation/stable/_modules/networkx/algorithms/coloring/greedy_coloring.html",
+]
+summary = "Visit high-degree vertices first and give each the smallest available color. Across all simple graphs on six labeled vertices, how far apart can the best and worst results be when only tied degrees may change order?"
+
+[[tasks]]
+id = "coloring-cycle"
+title = "Find two colorings of the six-cycle"
+difficulty = "beginner"
+goal = "On the cycle 0–1–2–3–4–5–0 try two vertex orders that use different numbers of greedy colors. Record each order and its color assignments, then check all edges. Explain why the orders respect decreasing degree."
+
+[[tasks]]
+id = "coloring-coverage"
+title = "Verify the tied-order generator"
+difficulty = "intermediate"
+goal = "Propose a finite search protocol and compare within-degree permutations with filtering all vertex orders on each four-vertex graph. Record the graph counts, valid order counts and any disagreement in the best or worst color totals."

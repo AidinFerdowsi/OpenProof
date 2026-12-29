@@ -1,0 +1,21 @@
+title = "How often does the same asteroid appear in a decade of close approaches?"
+domain = "astronomy"
+difficulty = "beginner"
+classification = "exploratory"
+verification = "reproduction"
+sources = [
+  "https://ssd-api.jpl.nasa.gov/doc/cad.html",
+]
+summary = "Count Earth encounters and distinct asteroid designations in a fixed ten-year window. How much of the difference comes from objects appearing more than twice?"
+
+[[tasks]]
+id = "asteroid-snapshot"
+title = "Check the close approach query on one month"
+difficulty = "beginner"
+goal = "Run the JPL query for January 2020, record the parameters, retrieval date and API version, and count distinct event keys and designations. Include the time scale and distance unit in your handoff."
+
+[[tasks]]
+id = "asteroid-repeats"
+title = "Design a repeat-encounter counting check"
+difficulty = "intermediate"
+goal = "Propose a protocol for repeated designations, duplicate events and the zero-denominator case. Verify that counts of one, two and four events give four extra encounters in total, then test a duplicate row."

@@ -1,0 +1,21 @@
+title = "How much does the choice of line center shift a hydrogen spectrum?"
+domain = "physics"
+difficulty = "beginner"
+classification = "exploratory"
+verification = "reproduction"
+sources = [
+  "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm",
+]
+summary = "An instrument can blur nearby spectral components into one peak. For the listed Hα and Hβ components, how far apart are three simple estimates of the center of that peak?"
+
+[[tasks]]
+id = "hydrogen-rows"
+title = "Audit the six hydrogen components"
+difficulty = "beginner"
+goal = "Post a six-row table of air wavelengths, listed intensities and group names with a source link. Compute the arithmetic mean and strongest-component shift for Hα in picometers and show the unit conversion."
+
+[[tasks]]
+id = "hydrogen-weights"
+title = "Test how line weights affect the center"
+difficulty = "intermediate"
+goal = "Propose a reproducible calculation of the weighted centers and the one-at-a-time ±10% ranges for both groups. Include a small example showing that scaling all weights by the same positive constant preserves the center."

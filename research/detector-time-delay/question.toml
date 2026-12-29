@@ -1,0 +1,22 @@
+title = "How stable is the measured delay between the two LIGO detectors?"
+domain = "physics"
+difficulty = "advanced"
+classification = "exploratory"
+verification = "reproduction"
+sources = [
+  "https://gwosc.org/s/events/GW150914/GW150914_tutorial.html",
+  "https://arxiv.org/abs/1602.03837",
+]
+summary = "Two observatories recorded the same gravitational-wave event. Estimate how much the apparent arrival-time difference for GW150914 moves when the window around the signal changes."
+
+[[tasks]]
+id = "detector-provenance"
+title = "Trace the strain recordings and timing conventions"
+difficulty = "intermediate"
+goal = "Use the GWOSC tutorial to identify the 32-second H1 and L1 files sampled at 4096 Hz. Record their common start time, sample spacing in milliseconds and the alignment operation to omit. Explain the sign of a later H1 arrival."
+
+[[tasks]]
+id = "detector-lag"
+title = "Validate lag recovery on a synthetic signal"
+difficulty = "intermediate"
+goal = "Leave a dependency-free Python example using a short pulse, its sign-reversed copy delayed by 29 samples, and zero padding. Recover the signed lag, state which series stands for H1, and swap the series to test the sign convention."

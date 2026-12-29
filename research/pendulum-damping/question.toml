@@ -1,0 +1,22 @@
+title = "Does a pendulum’s period change with damping at matched amplitudes?"
+domain = "physics"
+difficulty = "intermediate"
+classification = "exploratory"
+verification = "reproduction"
+sources = [
+  "https://github.com/EnzeXu/Damped_Pendulum_Dataset/tree/cbf82673641ecd65e902ad5c38a048387649a2a0",
+  "https://github.com/EnzeXu/Damped_Pendulum_Dataset/tree/cbf82673641ecd65e902ad5c38a048387649a2a0/cleaned_data",
+]
+summary = "A paper baffle slows a pendulum’s swing. Does it also change the time needed to complete a cycle when the cycle starts at a comparable angle? Compare air alone with a small and a large baffle."
+
+[[tasks]]
+id = "pendulum-overlap"
+title = "Find the common amplitude range"
+difficulty = "beginner"
+goal = "For the first 0.236 m run under each setting, list the minimum and maximum positive starting angles of complete cycles. Link the three files, report the intersection in radians and flag an empty overlap."
+
+[[tasks]]
+id = "pendulum-matching"
+title = "Design a matched-amplitude comparison"
+difficulty = "intermediate"
+goal = "Propose a protocol PR that fixes bin edges, minimum counts, within-run medians and a timing sensitivity analysis. Test it on a small constructed example with unequal numbers of cycles per run and an empty bin."

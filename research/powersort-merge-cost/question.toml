@@ -1,0 +1,22 @@
+title = "Which short run patterns cost Powersort the most extra work?"
+domain = "computer-science"
+difficulty = "intermediate"
+classification = "exploratory"
+verification = "reproduction"
+sources = [
+  "https://arxiv.org/abs/1805.04154",
+  "https://doi.org/10.4230/LIPIcs.ESA.2018.63",
+]
+summary = "Given a sequence of sorted runs with 12 elements in total, which run lengths produce the largest gap between Powersort’s merge cost and the best possible cost for that same run order?"
+
+[[tasks]]
+id = "powersort-optimum"
+title = "Compute optimal merge costs for runs totaling twelve"
+difficulty = "intermediate"
+goal = "Share a dynamic program and the number of ordered compositions examined. Compare it with exhaustive adjacent merges on every composition of 6. Include a single-run example and a case where the split changes the cost."
+
+[[tasks]]
+id = "powersort-trace"
+title = "Trace Powersort on two short run patterns"
+difficulty = "beginner"
+goal = "Follow the paper’s binary merge policy on run lengths [2, 3, 7] and [4, 2, 2, 4]. Record the boundary powers, merge order and total cost for each. Include enough arithmetic to check exact midpoint decisions."
